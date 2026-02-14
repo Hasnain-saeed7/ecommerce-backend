@@ -7,10 +7,10 @@ app = FastAPI(title="E-commerce API", version="1.0.0", description="Clothing E-c
 # CORS configuration for React frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", 
-                   "http://your-frontend-url.vercel.app",
-                    "*"
-                   ],  # React dev servers
+    allow_origins=[
+        "https://ecommerce-frontend-g2b5.vercel.app",
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

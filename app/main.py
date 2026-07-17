@@ -4,13 +4,17 @@ from app.api.routes import auth, products, cart, orders, blog
 
 app = FastAPI(title="E-commerce API", version="1.0.0", description="Clothing E-commerce Backend API")
 
+allowed_origins = [
+    "https://ecommerce-frontend-g2b5.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 # CORS configuration for React frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://ecommerce-frontend-g2b5.vercel.app",
-        "http://localhost:5173",
-    ],
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
